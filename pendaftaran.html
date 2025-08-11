@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulir Penitipan Hewan - Pet Hotel</title>
+</head>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulir Penitipan Hewan - Pet Hotel</title>
+  <style>
+    /* Warna dasar tema pink */
+    :root {
+      --pink-muda: #fff0f5;
+      --pink-utama: #ff69b4;
+      --pink-gelap: #e754a6;
+      --pink-border: #f7b2d9;
+      --pink-legend: #fce4ec;
+    }
+
+    body {
+      background-color: var(--pink-muda);
+      font-family: 'Segoe UI', sans-serif;
+      margin: 40px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--pink-utama);
+    }
+
+    form {
+      background-color: #ffe6f0;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+    }
+
+    fieldset {
+      border: 2px solid var(--pink-border);
+      border-radius: 10px;
+      margin-bottom: 25px;
+      padding: 20px;
+    }
+
+    legend {
+      font-weight: bold;
+      color: var(--pink-gelap);
+      background-color: var(--pink-legend);
+      padding: 5px 15px;
+      border-radius: 5px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #d63384;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      background-color: #fff;
+    }
+
+    input[type="submit"] {
+      background-color: var(--pink-utama);
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: var(--pink-gelap);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Formulir Penitipan Hewan (Pet Hotel)</h1>
+
+  <form action="/submit-form" method="POST">
+    <!-- 1. Data Pemilik Hewan -->
+    <fieldset>
+      <legend>Data Pemilik Hewan</legend>
+      <label>Nama Pemilik:</label>
+      <input type="text" name="nama_pemilik" required>
+
+      <label>No. Telepon / WhatsApp:</label>
+      <input type="tel" name="telepon" required>
+
+      <label>Email:</label>
+      <input type="email" name="email">
+
+      <label>Alamat:</label>
+      <textarea name="alamat" rows="3"></textarea>
+    </fieldset>
+
+    <!-- 2. Data Hewan -->
+    <fieldset>
+      <legend>Data Hewan</legend>
+      <label>Nama Hewan:</label>
+      <input type="text" name="nama_hewan" required>
+
+      <label>Jenis Hewan:</label>
+      <select name="jenis_hewan" required>
+        <option value="">--Pilih--</option>
+        <option value="kucing">Kucing</option>
+        <option value="anjing">Anjing</option>
+        <option value="lainnya">Lainnya</option>
+      </select>
+
+      <label>Ras / Breed:</label>
+      <input type="text" name="ras">
+
+      <label>Usia (tahun):</label>
+      <input type="number" name="usia" min="0">
+
+      <label>Jenis Kelamin:</label>
+      <select name="jenis_kelamin">
+        <option value="jantan">Jantan</option>
+        <option value="betina">Betina</option>
+      </select>
+
+      <label>Sudah disteril?</label>
+      <select name="steril">
+        <option value="ya">Ya</option>
+        <option value="tidak">Tidak</option>
+      </select>
+
+      <label>Kondisi Kesehatan / Alergi / Obat:</label>
+      <textarea name="kesehatan" rows="3"></textarea>
+    </fieldset>
+
+    <!-- 3. Data Penitipan -->
+    <fieldset>
+      <legend>Data Penitipan Hewan</legend>
+      <label>Tanggal Masuk:</label>
+      <input type="date" name="tanggal_masuk" required>
+
+      <label>Tanggal Keluar:</label>
+      <input type="date" name="tanggal_keluar" required>
+
+      <label>Instruksi Makanan:</label>
+      <textarea name="instruksi_makanan" rows="3"></textarea>
+
+      <label>Instruksi Khusus / Catatan Tambahan:</label>
+      <textarea name="catatan_khusus" rows="3"></textarea>
+    </fieldset>
+
+    <input type="submit" value="Kirim Formulir">
+  </form>
+
+</body>
+</html>
+<body>
